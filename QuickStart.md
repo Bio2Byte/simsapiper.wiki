@@ -1,6 +1,6 @@
 
 ![Simplified representation of SIMSApiper workflow!](schemes/simpleScheme2.png "Simplified representation of SIMSApiper workflow")
-### Install requirements
+# Install requirements
 
 - [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html)
 - [Singularity](https://apptainer.org/admin-docs/master/installation.html#installation-on-linux)/Apptainer or [Docker](https://docs.docker.com/get-docker/)
@@ -10,7 +10,7 @@
   git clone https://github.com/Bio2Byte/simsapiper.git
   ```
 
-### Prepare data
+# Prepare data
 
 Use directory `toy_example` to test installation.
 SIMSAPiper will automatically recognize directories called `data` if none is specified.
@@ -19,7 +19,7 @@ The directory contains:
 - Subdirectory `seqs` with fasta-formatted protein sequences
 - Optional: subdirectory `structures` with 3D protein structure models
 
-### Launch pipeline using command line
+# Launch pipeline using command line
 
 Enable recommended settings using **--magic**
 ```
@@ -60,7 +60,7 @@ nextflow run simsapiper.nf
     --data $PWD/toy_example/data
 ```
 
-#### Other presets:
+# Other presets:
 
 **--minimagic** to align small datasets (<50 sequences)
 
