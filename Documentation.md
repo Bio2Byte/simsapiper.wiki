@@ -1,8 +1,8 @@
  
 ![Extensive representation of pipeline workflow!](schemes/detailedScheme.png "Extensive representation of SIMSApiper workflow")
 
-## Input files
-### Launch file: `Magic_align.sh`
+# Input files
+## Launch file: `Magic_align.sh`
 
 - Creates log file `*.nflog` with working directories for all subjobs, error messages, and execution hash for resuming
 - Add more flags to standardize runs, alternatively create profiles in `nextflow.config` file
@@ -42,7 +42,7 @@ sessionName=$(sed -n '2s/.*\[\(.*\)\].*/\1/p' $output_folder/run_report_$output_
 #remove all comment lines before launching
 ```
 
-### Config file: `Nextflow.config`
+## Config file: `Nextflow.config`
 
 - Holds all variables needed to adapt SIMSApiper to your system
 - Local, server and HPC-SLURM execution profiles are prepared
@@ -56,7 +56,7 @@ Within the pipeline, NextFlow manages step dependencies, automating the dispatch
 other profiles available on nf core
 -->
 
-### Sequence Input (--seqs)
+## Sequence Input (--seqs)
 Input: `data/seqs/` 
 
 - Sequence file(s): 
@@ -69,7 +69,7 @@ Input: `data/seqs/`
 
 Notes: No spaces in the filename(s) allowed, use '_' instead
 
-### Structural input (--structures)
+## Structural input (--structures)
 
 Input: `data/structures/` 
 
@@ -90,23 +90,23 @@ Good to know:
     - Proteins are larger than 400 residues
 - Modeled structure information has been [shown](https://doi.org/10.1093/bioinformatics/btac625) to improve the quality of MSAs
 
-### Output directory (--outFolder)
+## Output directory (--outFolder)
 
 - Nextflow creates directory `results` in Nextflow directory
 - Every run creates a unique subdirectory
 - Set name using **--outFolder**
 
-### Output file name (--outName)
+## Output file name (--outName)
 
 - Select name for the structure informed MSA using **--outName**
 
-## 1. Preprocessing
-### 1.1 Convert Sequence Files
+# 1. Preprocessing
+## 1.1 Convert Sequence Files
 Output: `results/outFolder/seqs/`
 
 - Parse sequence files using [biopython](https://biopython.org/wiki/SeqIO) to provide sequences in fasta-2-line format 
 
-### 1.2 Reduce dataset size ( --dropSimilar)
+## 1.2 Reduce dataset size ( --dropSimilar)
 Output: `results/outFolder/seqs/CD-HIT/`
 
 Why?
@@ -124,7 +124,7 @@ How?
 - Add important proteins to the representatives with **--favoriteSeqs**
 - Find in which cluster a specific protein is in `results/outFolder/seqs/CD-HIT/*.clstr`
 - Find excluded similar sequences in `results/outFolder/seqs/CD-HIT/removed_*_perc_similar.fasta`
-### 1.3 Quality control for input sequences (--seqQC)
+## 1.3 Quality control for input sequences (--seqQC)
 Output: `results/outFolder/seqs/too_many_unknown_characters.fasta`
 
 Why?
@@ -135,8 +135,8 @@ How?
 
 - Remove all sequences containing more than **--seqQC** % non-standard amino acids
 
-## 2. Match sequence with structure information
-### 2.1 Identify missing models
+# 2. Match sequence with structure information
+## 2.1 Identify missing models
 
 - Match sequence ID and structure model filenames 
 
@@ -159,10 +159,10 @@ Common Issues:
 
 - Entries in Uniprot that are not on the AlphaFold Database: [generate model yourself](#strucin) and add manually to `data/structures/` 
 
-### 2.3 Identify missing models
+## 2.3 Identify missing models
 (same as step 2.1)
 
-### 2.4 Model Sequences with ESMFold (--model)
+## 2.4 Model Sequences with ESMFold (--model)
 Output: `data/structures/sequence_id.pdb`
 
 Why?
@@ -181,7 +181,7 @@ Common Issues:
 - API rate limit causes jobs to randomly fail: rerun SIMSApiper a few times to ensure maximal amount of models retrieved
 
 
-### 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
+## 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
 
 Why?
 
@@ -200,10 +200,10 @@ Common Issues:
     - 8GB GPU memory is enough to predict proteins <250 AA
 
 
-### 2.5 Identify missing models
+## 2.5 Identify missing models
 (same as step 2.1)
 
-### 2.6 Assess number of structure models and sequences to be aligned (--strucQC)
+## 2.6 Assess number of structure models and sequences to be aligned (--strucQC)
 Output: `results/outFolder/seqs/seqs_to_align.fasta`, `results/outFolder/seqs/structureless_seqs.fasta`
 
 Why?
@@ -216,7 +216,7 @@ How?
 - Sequences matched to a model: `seqs_to_align.fasta`
 - Sequences not matched to a model: `structureless_seqs.fasta`
 
-## 3. Subsetting - Division of the dataset in different subsets
+# 3. Subsetting - Division of the dataset in different subsets
 Why?
 
 - Calculation time and space requirements of T-Coffee alignments scale exponentially with number of sequences
@@ -227,7 +227,7 @@ How?
 - Sequences longer than 400 residues: maximally 50 sequences per subset
 - Sequences that do not fit a subset: label "orphan", not aligned with T-Coffee but with MAFFT based on sequence
 
-### 3.1 User-provided subsets (--useSubsets)
+## 3.1 User-provided subsets (--useSubsets)
 Input: multiple sequence files in `data/seqs/`
 Output: `results/outFolder/seqs/CD-HIT_for_t-coffee/*.fasta`
 
@@ -235,7 +235,7 @@ Output: `results/outFolder/seqs/CD-HIT_for_t-coffee/*.fasta`
 - Sequences that do not fit in a subset can be collected in one file with “orphan” in filename 
 - Input for T-Coffee will be filtered for sequences matched to a protein structure model
 
-### 3.2 Automatically generated subsets (--createSubsets)
+## 3.2 Automatically generated subsets (--createSubsets)
 Output: `results/outFolder/seqs/CD-HIT_for_tcoffee/subset*.fasta`
 
 - Automatically cluster sequences with [PSI-CD-HIT](https://github.com/weizhongli/cdhit/wiki/3.-User's-Guide#user-content-PSICDHIT_clustering) **--createSubsets** % sequence identity into a subset
@@ -251,7 +251,7 @@ Common Issues:
     - Threshold will interactively decrease by 5% until **--minSubsetIdentity** 
     - Set **--minSubsetIdentity "min"** to reduce overall number of subsets by collating small clusters and singletons until **--maxSubsetSize** reached
     
-## 4. Run T-Coffee (--tcoffeeParams)
+# 4. Run T-Coffee (--tcoffeeParams)
 Output: `results/outFolder/msas/t-coffee/aligned_subset_*.aln `
 
 Why?
@@ -276,7 +276,7 @@ t_coffee -in=subset_0.fasta  -method TMalign_pair
 - Append any other T-Coffee flag with **--tcoffeeParams “-quiet”**
 
 
-## 5. Run Mafft (--mafftParams)
+# 5. Run Mafft (--mafftParams)
 Output: `results/outFolder/msas/merged_finalmsa_alignment.fasta`
 
 Why?
@@ -295,13 +295,13 @@ mafft --merge tableMAFFT.txt input > prefinalMSA.fasta
 - Find appropriate flags [here](https://mafft.cbrc.jp/alignment/software/algorithms/algorithms.html#GLE)
 
 
-## 6. Run DSSP (--dssp)
+# 6. Run DSSP (--dssp)
 Output: `results/data/dssp/model_name.dssp`
 
 - Translate structure models into 2D secondary structure nomenclature using the [DSSP codes](https://swift.cmbi.umcn.nl/gv/dssp/DSSP_2.html)
 
-## 7. Improve MSA
-### 7.1 Map DSSP to MSA
+# 7. Improve MSA
+## 7.1 Map DSSP to MSA
 Output: `results/outFolder/msas/dssp_merged_finalmsa_alignment.fasta`
 
 - Map [DSSP codes](https://swift.cmbi.umcn.nl/gv/dssp/DSSP_2.html) on sequences of the MSA, conserving the gaps
@@ -315,7 +315,7 @@ Common Issues:
 - Find these troublesome sequences in `results/outFolder/msas/unmappable_dssp.fasta` and unconverted in the mapped alignment
 
 <a id="squeeze"></a>
-### 7.2 Squeeze MSA towards conserved secondary structure elements (--squeeze) 
+## 7.2 Squeeze MSA towards conserved secondary structure elements (--squeeze) 
 Output: `results/outFolder/msas/squeezed_dssp_merged_finalmsa_alignment.fasta`
 
 Why?
@@ -329,7 +329,7 @@ How?
 - Select threshold for region to be considered 'conserved' with **--squeezePerc**
 - Must have at least 3 consecutive conserved columns to be considered a conserved region
 
-### 7.3 Map DSSP to squeezed MSA
+## 7.3 Map DSSP to squeezed MSA
 Output: `results/outFolder/msas/dssp_squeezed_dssp_merged_finalmsa_alignment.fasta`
 
 - Map [DSSP codes](https://swift.cmbi.umcn.nl/gv/dssp/DSSP_2.html) on sequences of the squeezed MSA, conserving the gaps.
@@ -337,24 +337,24 @@ Output: `results/outFolder/msas/dssp_squeezed_dssp_merged_finalmsa_alignment.fas
 Common Issues:
 see [above](#mappingissues)
 
-## 8. Reorder MSA (--reorder)
+# 8. Reorder MSA (--reorder)
 Output: `results/outFolder/reordered_*_merged_finalmsa_alignment.fasta`
 
 - Order MSA according to the order of sequences in the input files. If more then one sequence input file is provided, order MSQ based on the order given in the files organized alphabetically. Instead of alphabetically, can also select explicitly how to organize the files with **--reorder "gamma.fasta,delta.fasta”**
 
-## 9. Convert MSA 
+# 9. Convert MSA 
 Output: `results/outFolder/seqs/converted_*_merged_finalmsa_alignment.fasta`
 
 - Convert MSA using [biopython](https://biopython.org/wiki/SeqIO) from fasta-2-line format 
 
-## 10. Calculate phylogenetic tree 
+# 10. Calculate phylogenetic tree 
 Output: `results/outFolder/tree/*.nw`
 
 - Calculate phylogenetic tree using [IQ-TREE2](http://www.iqtree.org) automatic model finder and ultrafast bootstrap 
 
-## Log files
+# Log files
 
-### Sequence report
+## Sequence report
 Output: `results/outFolder/sequence_report.text`
 
 - Contains number of sequences
@@ -365,13 +365,13 @@ Output: `results/outFolder/sequence_report.text`
     - in the final aligned file
 
 
-### Resource log
+## Resource log
 Output: `results/outFolder/nextflow_report_outName.html`, `resources_outName.txt`
 
 - Log file created by Nextflow pipeline
 - Shows execution times and resource usage per job
 
-### Execution log
+## Execution log
 Output: `results/outFolder/run_id_time.nflog`
 
 - Created ONLY when using the launch file
