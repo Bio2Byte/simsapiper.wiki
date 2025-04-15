@@ -12,10 +12,11 @@
 	- Select Linux or ARM-Apple .yml file in nextflow.config 
 	- Install T-Coffee, SAP and TMalign manually
 - Local execution (-profile standard)
-        - CD-Hit
+
 	- MAFFT
 	- Biopython
 	- BLAST (V2.14)
+    - CD-Hit
 	- Pandas
 	- Matplotlib
 	- secstructartist
