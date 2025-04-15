@@ -121,7 +121,7 @@ Why?
 
 How?
 
-- Use [CD-Hit](https://github.com/weizhongli/cdhit) with high sequence identify cutoff
+- Use [CD-Hit](https://github.com/weizhongli/cdhit) with high sequence identity cutoff
 - Keep cluster representatives 
 - Proteins inside clusters will be excluded from the downstream processes
 - Add important proteins to the representatives with **--favoriteSeqs**
@@ -137,6 +137,16 @@ Why?
 How?
 
 - Remove all sequences containing more than **--seqQC** % non-standard amino acids
+
+### Stop alignment of identical sequences (--stopHyperconserved)
+
+Why?
+
+- When aligning automatically annotated sets of ortholog proteins, occasionally all residues are conserved in every sequence. No need to align!
+
+How?
+
+- If CD-Hit clustering using 100% sequence indentity cutoff returns only one cluster, the SIMSApiper run is stopped.
 
 # 2. Match sequence with structure information
 ### 2.1 Identify missing models
@@ -197,6 +207,7 @@ How?
 
 Common Issues:
 
+- **--localModel** needs to be set to a number (0.5, 1, 23) which corresponds to the amount of resources (e.g. walltime in h on a HPC) allocated to the task. **--localModel true** returns an error. 
 - Model calculation time increases exponentially with sequence length
 - Requires graphics card with at least 16GB GPU memory (! not CPU memory)
     - for proteins with >900 AA we needed even more GPU memory
