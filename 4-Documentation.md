@@ -369,16 +369,27 @@ Output: `results/outFolder/tree/*.nw`
 
 # Log files
 
-### Sequence report
-Output: `results/outFolder/sequence_report.text`
+### Summary
+Output: `results/outFolder/simsapiper_summary.md`
 
-- Contains number of sequences
+- Reports settings of all parameters
+- Reports results of intermediate steps, such as number of sequences
     - in the input files
     - excluded because invalid
     - matched to a protein structure model
     - not matched to a protein structure model
     - in the final aligned file
-
+- Paths to all intermediate output files
+- MSA statistics
+  - Gap reduction by secondary structure squeezing
+  - Conserved, gapless and total positions in the MSA
+  - Average pairwise sequence identity (Gaps were treated as missmatch, therefore generally underestimating the SI compared to other tools)
+  - Plots:
+    - Pairwise sequence identity histogram (all-vs-all) <br> `Sequence_identity_histogram.pdf`, `msa_stats/average_identity_per_sequence.csv`
+    - Average sequence identity histogram per input sequence   <br> `Average_sequence_identity_histogram.pdf`, `msa_stats/pairwise_identity_matrix.csv`
+    - Occupation and sequence conservation (based on Shannon Entropy) per MSA column  <br> `ShannonEntropyConservation_occupency.pdf`, `msa_stats/conservation_occupancy_scores.csv`
+    - Cartoon representation of consensus secondary structure elements in the MSA  <br> `ConsensusSecondaryStructure_alignment.pdf`
+    - Occurrence of secondary structure elements (Helix, Sheet, Loop) per MSA column  <br> `DSSPcodes_aligned.pdf`
 
 ### Resource log
 Output: `results/outFolder/nextflow_report_outName.html`, `resources_outName.txt`
