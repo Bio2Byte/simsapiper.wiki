@@ -1,6 +1,4 @@
 
-
-![Simplified representation of SIMSApiper workflow!](schemes/simpleScheme2.png "Simplified representation of SIMSApiper workflow")
 # Install requirements
 
 - [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html)
