@@ -101,12 +101,12 @@ Good to know:
 - Select name for the structure informed MSA using **--outName**
 
 # 1. Preprocessing
-## 1.1 Convert Sequence Files
+### 1.1 Convert Sequence Files
 Output: `results/outFolder/seqs/`
 
 - Parse sequence files using [biopython](https://biopython.org/wiki/SeqIO) to provide sequences in fasta-2-line format 
 
-## 1.2 Reduce dataset size ( --dropSimilar)
+### 1.2 Reduce dataset size ( --dropSimilar)
 Output: `results/outFolder/seqs/CD-HIT/`
 
 Why?
@@ -124,7 +124,7 @@ How?
 - Add important proteins to the representatives with **--favoriteSeqs**
 - Find in which cluster a specific protein is in `results/outFolder/seqs/CD-HIT/*.clstr`
 - Find excluded similar sequences in `results/outFolder/seqs/CD-HIT/removed_*_perc_similar.fasta`
-## 1.3 Quality control for input sequences (--seqQC)
+### 1.3 Quality control for input sequences (--seqQC)
 Output: `results/outFolder/seqs/too_many_unknown_characters.fasta`
 
 Why?
@@ -136,7 +136,7 @@ How?
 - Remove all sequences containing more than **--seqQC** % non-standard amino acids
 
 # 2. Match sequence with structure information
-## 2.1 Identify missing models
+### 2.1 Identify missing models
 
 - Match sequence ID and structure model filenames 
 
@@ -159,10 +159,10 @@ Common Issues:
 
 - Entries in Uniprot that are not on the AlphaFold Database: [generate model yourself](#strucin) and add manually to `data/structures/` 
 
-## 2.3 Identify missing models
+### 2.3 Identify missing models
 (same as step 2.1)
 
-## 2.4 Model Sequences with ESMFold (--model)
+### 2.4 Model Sequences with ESMFold (--model)
 Output: `data/structures/sequence_id.pdb`
 
 Why?
@@ -181,7 +181,7 @@ Common Issues:
 - API rate limit causes jobs to randomly fail: rerun SIMSApiper a few times to ensure maximal amount of models retrieved
 
 
-## 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
+### 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
 
 Why?
 
@@ -200,10 +200,10 @@ Common Issues:
     - 8GB GPU memory is enough to predict proteins <250 AA
 
 
-## 2.5 Identify missing models
+### 2.5 Identify missing models
 (same as step 2.1)
 
-## 2.6 Assess number of structure models and sequences to be aligned (--strucQC)
+### 2.6 Assess number of structure models and sequences to be aligned (--strucQC)
 Output: `results/outFolder/seqs/seqs_to_align.fasta`, `results/outFolder/seqs/structureless_seqs.fasta`
 
 Why?
@@ -227,7 +227,7 @@ How?
 - Sequences longer than 400 residues: maximally 50 sequences per subset
 - Sequences that do not fit a subset: label "orphan", not aligned with T-Coffee but with MAFFT based on sequence
 
-## 3.1 User-provided subsets (--useSubsets)
+### 3.1 User-provided subsets (--useSubsets)
 Input: multiple sequence files in `data/seqs/`
 Output: `results/outFolder/seqs/CD-HIT_for_t-coffee/*.fasta`
 
@@ -235,7 +235,7 @@ Output: `results/outFolder/seqs/CD-HIT_for_t-coffee/*.fasta`
 - Sequences that do not fit in a subset can be collected in one file with “orphan” in filename 
 - Input for T-Coffee will be filtered for sequences matched to a protein structure model
 
-## 3.2 Automatically generated subsets (--createSubsets)
+### 3.2 Automatically generated subsets (--createSubsets)
 Output: `results/outFolder/seqs/CD-HIT_for_tcoffee/subset*.fasta`
 
 - Automatically cluster sequences with [PSI-CD-HIT](https://github.com/weizhongli/cdhit/wiki/3.-User's-Guide#user-content-PSICDHIT_clustering) **--createSubsets** % sequence identity into a subset
@@ -301,7 +301,7 @@ Output: `results/data/dssp/model_name.dssp`
 - Translate structure models into 2D secondary structure nomenclature using the [DSSP codes](https://swift.cmbi.umcn.nl/gv/dssp/DSSP_2.html)
 
 # 7. Improve MSA
-## 7.1 Map DSSP to MSA
+### 7.1 Map DSSP to MSA
 Output: `results/outFolder/msas/dssp_merged_finalmsa_alignment.fasta`
 
 - Map [DSSP codes](https://swift.cmbi.umcn.nl/gv/dssp/DSSP_2.html) on sequences of the MSA, conserving the gaps
@@ -315,7 +315,7 @@ Common Issues:
 - Find these troublesome sequences in `results/outFolder/msas/unmappable_dssp.fasta` and unconverted in the mapped alignment
 
 <a id="squeeze"></a>
-## 7.2 Squeeze MSA towards conserved secondary structure elements (--squeeze) 
+### 7.2 Squeeze MSA towards conserved secondary structure elements (--squeeze) 
 Output: `results/outFolder/msas/squeezed_dssp_merged_finalmsa_alignment.fasta`
 
 Why?
@@ -329,7 +329,7 @@ How?
 - Select threshold for region to be considered 'conserved' with **--squeezePerc**
 - Must have at least 3 consecutive conserved columns to be considered a conserved region
 
-## 7.3 Map DSSP to squeezed MSA
+### 7.3 Map DSSP to squeezed MSA
 Output: `results/outFolder/msas/dssp_squeezed_dssp_merged_finalmsa_alignment.fasta`
 
 - Map [DSSP codes](https://swift.cmbi.umcn.nl/gv/dssp/DSSP_2.html) on sequences of the squeezed MSA, conserving the gaps.
@@ -354,7 +354,7 @@ Output: `results/outFolder/tree/*.nw`
 
 # Log files
 
-## Sequence report
+### Sequence report
 Output: `results/outFolder/sequence_report.text`
 
 - Contains number of sequences
@@ -365,13 +365,13 @@ Output: `results/outFolder/sequence_report.text`
     - in the final aligned file
 
 
-## Resource log
+### Resource log
 Output: `results/outFolder/nextflow_report_outName.html`, `resources_outName.txt`
 
 - Log file created by Nextflow pipeline
 - Shows execution times and resource usage per job
 
-## Execution log
+### Execution log
 Output: `results/outFolder/run_id_time.nflog`
 
 - Created ONLY when using the launch file
