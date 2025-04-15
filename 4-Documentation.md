@@ -195,6 +195,7 @@ Common Issues:
 
 
 ### 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
+Output: data/structures/sequence_id.pdb,  data/structures/sequence_id.pae,  data/structures/esm_fold_statistics.csv
 
 Why?
 
@@ -207,7 +208,7 @@ How?
 
 Common Issues:
 
-- **--localModel** needs to be set to a number (0.5, 1, 23) which corresponds to the amount of resources (e.g. walltime in h on a HPC) allocated to the task. **--localModel true** returns an error. 
+- **--localModel** needs to be set to a number (e.g. 0.5, 1, 23) which corresponds to the amount of resources (walltime in h on a HPC) allocated to the task. <br> **--localModel true** returns an error. 
 - Model calculation time increases exponentially with sequence length
 - Requires graphics card with at least 16GB GPU memory (! not CPU memory)
     - for proteins with >900 AA we needed even more GPU memory
