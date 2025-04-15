@@ -7,3 +7,8 @@ Conserved secondary structure elements are used to reduce gaps for a high-qualit
 
 
 Read more here or [read our publication!](https://doi.org/10.1093/bioinformatics/btae276)
+
+### Simplified representation of SIMSApiper workflow
+
+![Simplified representation of SIMSApiper workflow](https://github.com/Bio2Byte/simsapiper/blob/main/schemes/simpleScheme2.png)
+
