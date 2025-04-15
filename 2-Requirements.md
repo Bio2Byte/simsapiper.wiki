@@ -8,7 +8,7 @@
 	- Tested on Linux Server and HPC environments
 	- Set common singularity image directory in nextflow.config
 - [Docker](https://docs.docker.com/get-docker/) (-profile withdocker) 
-	- Tested on M2 MacBook Air (small dataset) and Linux Server 
+	- Tested on M2 MacBook Air (small dataset, no local structure prediction) and Linux Server 
 	- Start Docker before launching the pipeline 
 - Conda (-profile withconda)
 	- Select profile server or set Linux .yml file in nextflow.config 
