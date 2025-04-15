@@ -2,7 +2,7 @@
 ![Extensive representation of pipeline workflow!](schemes/detailedScheme.png "Extensive representation of SIMSApiper workflow")
 
 # Input files
-## Launch file: `Magic_align.sh`
+### Launch file: `Magic_align.sh`
 
 - Creates log file `*.nflog` with working directories for all subjobs, error messages, and execution hash for resuming
 - Add more flags to standardize runs, alternatively create profiles in `nextflow.config` file
@@ -42,7 +42,7 @@ sessionName=$(sed -n '2s/.*\[\(.*\)\].*/\1/p' $output_folder/run_report_$output_
 #remove all comment lines before launching
 ```
 
-## Config file: `Nextflow.config`
+### Config file: `Nextflow.config`
 
 - Holds all variables needed to adapt SIMSApiper to your system
 - Local, server and HPC-SLURM execution profiles are prepared
@@ -56,7 +56,7 @@ Within the pipeline, NextFlow manages step dependencies, automating the dispatch
 other profiles available on nf core
 -->
 
-## Sequence Input (--seqs)
+### Sequence Input (--seqs)
 Input: `data/seqs/` 
 
 - Sequence file(s): 
@@ -69,7 +69,7 @@ Input: `data/seqs/`
 
 Notes: No spaces in the filename(s) allowed, use '_' instead
 
-## Structural input (--structures)
+### Structural input (--structures)
 
 Input: `data/structures/` 
 
@@ -90,13 +90,13 @@ Good to know:
     - Proteins are larger than 400 residues
 - Modeled structure information has been [shown](https://doi.org/10.1093/bioinformatics/btac625) to improve the quality of MSAs
 
-## Output directory (--outFolder)
+### Output directory (--outFolder)
 
 - Nextflow creates directory `results` in Nextflow directory
 - Every run creates a unique subdirectory
 - Set name using **--outFolder**
 
-## Output file name (--outName)
+### Output file name (--outName)
 
 - Select name for the structure informed MSA using **--outName**
 
