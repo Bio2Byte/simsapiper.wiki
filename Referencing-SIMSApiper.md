@@ -1,6 +1,6 @@
 ### Publication
 
-Read our paper [here!](https://doi.org/10.1093/bioinformatics/btae276)! 
+Read our paper [here](https://doi.org/10.1093/bioinformatics/btae276)! 
 The supplementary material contains an extensive documentation as well!
 
 
