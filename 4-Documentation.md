@@ -1,5 +1,8 @@
  
-![Extensive representation of pipeline workflow!](schemes/detailedScheme.png "Extensive representation of SIMSApiper workflow")
+### Extensive representation of pipeline workflow
+
+
+![Extensive representation of SIMSApiper workflow](https://github.com/Bio2Byte/simsapiper/blob/main/schemes/detailedScheme.png)
 
 # Input files
 ### Launch file: `Magic_align.sh`
