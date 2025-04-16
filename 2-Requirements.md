@@ -12,7 +12,7 @@
 	- Start Docker before launching the pipeline 
 - Conda (-profile withconda)
 	- Select profile server or set Linux .yml file in nextflow.config 
-	- Note: Due to issues with conda the .yml file for ARM-Apple may not be working anymore
+	- Note: Due to issues with conda and t-coffee the .yml file may not be working anymore, better to try a local installation of t-coffee
 - Local execution (-profile standard)
 
 	- MAFFT
