@@ -84,14 +84,20 @@ Input: `data/structures/`
 
 Good to know:
 - Multiple chains are not allowed by T-Coffee. Extract the chain of interest using: [pdb-tools](http://www.bonvinlab.org/pdb-tools/) (also make sure you extract your chain of interest in the SEQRES section)
-- Mutations in 3D structure will not impact MSA quality if mutations do not impact the overall organisation of the protein (pdb_min_sim parameter of T-Coffee set to 1 by default)
-- The sequence you want to align can be a section of your chain of interest (pdb_min_cov parameter of T-Coffee set to 1 by default) BUT if your section is not at the beginning or end of your chain of interest, the step [squeeze](#squeeze) will fail
-- Step [squeeze](#squeeze) will fail if more than 5% of your protein structure is mutated.
+- Mutations in 3D structure will not impact MSA quality IF mutations do not impact the overall organisation of the protein (pdb_min_sim parameter of T-Coffee set to 1 by default)
+- Step [squeeze](#squeeze) will fail if more than 5% of your protein structure is mutated compared to its sequence.
 <a id="strucin"></a>
-- Omit these issues by computing your own AlphaFold2 model using [ColabFold](https://colab.research.google.com/github/deepmind/alphafold/blob/main/notebooks/AlphaFold.ipynb) (very user friendly) or directly the [AlphaFold2](https://github.com/deepmind/alphafold) software instead of relying on [ESMFold](https://esmatlas.com/resources?action=fold) if:
-    - Proteins are very different from proteins previously solved in the PDB
-    - Proteins are larger than 400 residues
-- Modeled structure information has been [shown](https://doi.org/10.1093/bioinformatics/btac625) to improve the quality of MSAs
+- The sequence to align can be a section of the sequence of the structure (pdb_min_cov parameter of T-Coffee set to 1 by default)
+- Modeled structure information (even when of lower quality) has been [shown](https://doi.org/10.1093/bioinformatics/btac625) to improve the quality of MSAs
+- Omit possible issues by computing/retrieving the predicted model of your sequences:
+    - Using SIMSApiper: 
+          - Retrieve AlphaFold2 models from [AlphaFoldDB](#AFDB) (only if protein registered on UniProt).
+          - Generate ESMFold models using [ESMFold API](#ESMF api) (only for proteins smaller than 400 residues).
+          - Generate ESMFold models [locally](#ESMF local) (GPUs required).
+    - Other options: 
+          - [ColabFold](https://colab.research.google.com/github/deepmind/alphafold/blob/main/notebooks/AlphaFold.ipynb) (very user friendly)
+          - [AlphaFold2](https://github.com/deepmind/alphafold) software
+    - Proteins are larger than 400 residuesProteins are larger than 400 residues
 
 ### Output directory (--outFolder)
 
@@ -157,6 +163,7 @@ Common Issues:
 
 - Models not matched to a sequence present in input file can be caused by spelling or exclusion by **--dropSimilar** or **--seqQC**
 
+<a id="AFDB"></a>
 ### 2.2 Retrieve models from AlphaFold Protein Structure Database (--retrieve)
 Output: `data/structures/uniprot_id.pdb`
 
@@ -175,6 +182,7 @@ Common Issues:
 ### 2.3 Identify missing models
 (same as step 2.1)
 
+<a id="ESMF api"></a>
 ### 2.4 Model Sequences with ESMFold (--model)
 Output: `data/structures/sequence_id.pdb`
 
@@ -193,7 +201,7 @@ Common Issues:
 - Sequence contains any characters not representing an amino acid
 - API rate limit causes jobs to randomly fail: rerun SIMSApiper a few times to ensure maximal amount of models retrieved
 
-
+<a id="ESMF local"></a>
 ### 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
 Output: data/structures/sequence_id.pdb,  data/structures/sequence_id.pae,  data/structures/esm_fold_statistics.csv
 
