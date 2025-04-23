@@ -90,14 +90,13 @@ Good to know:
 - The sequence to align can be a section of the sequence of the structure (pdb_min_cov parameter of T-Coffee set to 1 by default)
 - Modeled structure information (even when of lower quality) has been [shown](https://doi.org/10.1093/bioinformatics/btac625) to improve the quality of MSAs
 - Omit possible issues by computing/retrieving the predicted model of your sequences:
-    - Using SIMSApiper: 
-          - Retrieve AlphaFold2 models from [AlphaFoldDB](#AFDB) (only if protein registered on UniProt).
-          - Generate ESMFold models using [ESMFold API](#ESMF api) (only for proteins smaller than 400 residues).
-          - Generate ESMFold models [locally](#ESMF local) (GPUs required).
-    - Other options: 
-          - [ColabFold](https://colab.research.google.com/github/deepmind/alphafold/blob/main/notebooks/AlphaFold.ipynb) (very user friendly)
-          - [AlphaFold2](https://github.com/deepmind/alphafold) software
-    - Proteins are larger than 400 residuesProteins are larger than 400 residues
+  - Using SIMSApiper: 
+    - Retrieve AlphaFold2 models from [AlphaFoldDB](#AFDB) (only if protein in AlphaFoldDB).
+    - Generate ESMFold models using [ESMFold API](#ESMFapi) (only for proteins smaller than 400 residues).
+    - Generate ESMFold models [locally](#ESMFlocal) (GPUs required).
+  - Other options: 
+    - [ColabFold](https://colab.research.google.com/github/deepmind/alphafold/blob/main/notebooks/AlphaFold.ipynb) (very user friendly)
+    - [AlphaFold2](https://github.com/deepmind/alphafold) software
 
 ### Output directory (--outFolder)
 
@@ -107,7 +106,7 @@ Good to know:
 
 ### Output file name (--outName)
 
-- Select name for the structure informed MSA using **--outName**
+- Select name for the generated MSA using **--outName**
 
 # 1. Preprocessing
 ### 1.1 Convert Sequence Files
@@ -121,7 +120,7 @@ Output: `results/outFolder/seqs/CD-HIT/`
 Why?
 
 - Calculation time scales exponentially with number of input sequences 
-- Recommendations:
+- Set to:
 	- 90% to remove redundant sequences
 	- 70% to have a more general overview of the protein family and address sampling bias
 
@@ -133,6 +132,7 @@ How?
 - Add important proteins to the representatives with **--favoriteSeqs**
 - Find in which cluster a specific protein is in `results/outFolder/seqs/CD-HIT/*.clstr`
 - Find excluded similar sequences in `results/outFolder/seqs/CD-HIT/removed_*_perc_similar.fasta`
+
 ### 1.3 Quality control for input sequences (--seqQC)
 Output: `results/outFolder/seqs/too_many_unknown_characters.fasta`
 
@@ -182,7 +182,7 @@ Common Issues:
 ### 2.3 Identify missing models
 (same as step 2.1)
 
-<a id="ESMF api"></a>
+<a id="ESMFapi"></a>
 ### 2.4 Model Sequences with ESMFold (--model)
 Output: `data/structures/sequence_id.pdb`
 
@@ -199,9 +199,9 @@ Common Issues:
 
 - Sequences are longer then 400 residues
 - Sequence contains any characters not representing an amino acid
-- API rate limit causes jobs to randomly fail: rerun SIMSApiper a few times to ensure maximal amount of models retrieved
+- API rate limit causes jobs to randomly fail: rerun SIMSApiper a few times to ensure maximal amount of models retrieved OR [generate model yourself](#strucin) and add manually to `data/structures/` 
 
-<a id="ESMF local"></a>
+<a id="ESMFlocal"></a>
 ### 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
 Output: data/structures/sequence_id.pdb,  data/structures/sequence_id.pae,  data/structures/esm_fold_statistics.csv
 
@@ -333,7 +333,7 @@ Output: `results/outFolder/msas/dssp_merged_finalmsa_alignment.fasta`
 Common Issues:
 - Sequence of the model and the sequence to align have:
 	- Same length but more than 5% different (point mutations)
- 	- Different lengths (deletions/insertions) in the middle of one of the sequences (allowed at extremeties)
+ 	- Different lengths (deletions/insertions) in the middle of one of the sequences (only allowed at extremeties)
 - Your structure file contains more than one chain: extract a specific chain using [pdb-tools](http://www.bonvinlab.org/pdb-tools/) or use predicted models
 - Find these troublesome sequences in `results/outFolder/msas/unmappable_dssp.fasta` and unconverted in the mapped alignment
 
@@ -363,7 +363,7 @@ see [above](#mappingissues)
 # 8. Reorder MSA (--reorder)
 Output: `results/outFolder/reordered_*_merged_finalmsa_alignment.fasta`
 
-- Order MSA according to the order of sequences in the input files. If more then one sequence input file is provided, order MSQ based on the order given in the files organized alphabetically. Instead of alphabetically, can also select explicitly how to organize the files with **--reorder "gamma.fasta,delta.fasta”**
+- Order MSA according to the order of sequences in the input files. If more then one sequence input file is provided, order MSA based on the order given in the files organized alphabetically. Instead of alphabetically, can also select explicitly how to organize the files with **--reorder "gamma.fasta,delta.fasta”**
 
 # 9. Convert MSA 
 Output: `results/outFolder/seqs/converted_*_merged_finalmsa_alignment.fasta`
@@ -396,8 +396,8 @@ Output: `results/outFolder/simsapiper_summary.md`
     - Pairwise sequence identity histogram (all-vs-all) <br> `Sequence_identity_histogram.pdf`, `msa_stats/average_identity_per_sequence.csv`
     - Average sequence identity histogram per input sequence   <br> `Average_sequence_identity_histogram.pdf`, `msa_stats/pairwise_identity_matrix.csv`
     - Occupation and sequence conservation (based on Shannon Entropy) per MSA column  <br> `ShannonEntropyConservation_occupency.pdf`, `msa_stats/conservation_occupancy_scores.csv`
-    - Cartoon representation of consensus secondary structure elements in the MSA  <br> `ConsensusSecondaryStructure_alignment.pdf`
-    - Occurrence of secondary structure elements (Helix, Sheet, Loop) per MSA column  <br> `DSSPcodes_aligned.pdf`
+    - Cartoon representation of consensus secondary structure elements in the MSA  <br> `ConsensusSecondaryStructure_alignment.pdf`, `msa_stats/SecondaryStructure_rawdata.csv`
+    - Occurrence of secondary structure elements (Helix, Sheet, Loop) per MSA column  <br> `DSSPcodes_aligned.pdf`, `msa_stats/DSSPcodes_frequencies.csv`
 
 ### Resource log
 Output: `results/outFolder/nextflow_report_outName.html`, `resources_outName.txt`
