@@ -26,6 +26,7 @@ nextflow run simsapiper.nf -profile server,withsingularity --data $PWD/toy_examp
 ```
 or use 
 ```
+chmod +x magic_align.sh
 ./magic_align.sh
 ```
 This file can also be double-clicked to run the toy_example dataset.
@@ -63,5 +64,43 @@ nextflow run simsapiper.nf
 
 **--minimagic** to align small datasets (<50 sequences)
 
+```
+nextflow run simsapiper.nf 
+    -profile server,withsingularity 
+    --seqFormat fasta
+    --seqQC 10
+    --outFolder $PWD/simsa_time_of_execution
+    --outName "minimagicMSA"
+    --useSubsets
+    --retrieve
+    --model
+    --strucQC 5
+    --dssp
+    --squeeze "H,E"
+    --squeezePerc 60
+    --reorder
+    --data $PWD/toy_example/data
+```
+
 **--localmagic** to align datasets with predicting 3D structures locally using ESMfold
+This requires a GPU, and most likely an HPC
+
+```
+nextflow run simsapiper.nf 
+    -profile server,withsingularity 
+    --seqFormat fasta
+    --seqQC 5
+    --dropSimilar 90
+    --outFolder $PWD/simsa_time_of_execution
+    --outName "magicMsa"
+    --minSubsetID "min"
+    --createSubsets 30
+    --localModel 1
+    --strucQC 5
+    --dssp
+    --squeeze "H,E"
+    --squeezePerc 80
+    --reorder
+    --data $PWD/toy_example/data
+```
 
