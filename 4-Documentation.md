@@ -114,6 +114,17 @@ Output: `results/outFolder/seqs/`
 
 - Parse sequence files using [biopython](https://biopython.org/wiki/SeqIO) to provide sequences in fasta-2-line format 
 
+
+### Stop alignment of identical sequences (--stopHyperconserved)
+
+Why?
+
+- When aligning automatically annotated sets of ortholog proteins, occasionally all residues are conserved in every sequence. No need to align!
+
+How?
+
+- If CD-Hit clustering using 100% sequence indentity cutoff returns only one cluster, the SIMSApiper run is stopped.
+
 ### 1.2 Reduce dataset size ( --dropSimilar)
 Output: `results/outFolder/seqs/CD-HIT/`
 
@@ -144,15 +155,17 @@ How?
 
 - Remove all sequences containing more than **--seqQC** % non-standard amino acids
 
-### Stop alignment of identical sequences (--stopHyperconserved)
+### Sequence length filter (--seqLen)
+Output: `results/outFolder/seqs/too_short_seqs.fasta`
 
 Why?
 
-- When aligning automatically annotated sets of ortholog proteins, occasionally all residues are conserved in every sequence. No need to align!
+- Short sequences cover only a part of the protein, thereby providing limited information and adding many gaps to the alignment
 
 How?
 
-- If CD-Hit clustering using 100% sequence indentity cutoff returns only one cluster, the SIMSApiper run is stopped.
+- Remove all sequences shorter than **--seqLen** (standard: 50) amino acids
+
 
 # 2. Match sequence with structure information
 ### 2.1 Identify missing models
@@ -209,10 +222,11 @@ Why?
 
 - Very fast prediction of novel protein structure models from sequence 
 - No need to know the Uniprot ID
+- Automatically generate structure quality metrics on a per-residue level (*.pae files) and globally (esm_fold_statistics.csv)
 
 How?
 
-- Run structure predictions locally ESMfold 
+- Run structure predictions with ESMfold on local GPUs
 
 Common Issues:
 
