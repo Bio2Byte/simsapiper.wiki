@@ -1,4 +1,4 @@
-
+# Environment flags
 | Flag | Function | Default	| Recommendation | 
 | ------ | ----------- |--- | ----------- |
 | -resume | Retry the last run, no rerun of completed jobs  <br> -resume [hash] to retry specific run | | | 
@@ -10,6 +10,17 @@
 | -profile withconda	| Dependencies via conda (except T-Coffee)	 |  |  | 	
 | --condaEnvPath	| Full path to conda environment  (if –profile withconda) |   false | create  with .yml file for <br>ARM-Apple (-profile standard)/<br> Linux (-profile server) automatically |  
 | --apptainerPath	| Full path to apptainer/singularity cache directory 	 | "$(pwd)"	 |    | 
+
+# Execution presets
+| Flag | Function | Default	| Recommendation | 
+| ------ | ----------- |--- | ----------- |
+| --magic	| Launch a run with recommended settings for all parameters	 | false	 |  | 
+| --minimagic	| Launch a run with recommended settings for small datasets (<50 sequences)	 | false	 |  | 
+| --localmagic	| Launch a run with recommended settings for local structure prediction	 | false	 |  | 
+
+# Data input and preprocessing 
+| Flag | Function | Default	| Recommendation | 
+| ------ | ----------- |--- | ----------- |
 | --data	| Full path to data directory 	 | $(pwd)/data	 |    | 
 | --structures	| Path to structure files directory  | **--data**/structures	 | | 
 | --dsspPath	| Path to dssp files directory  | **--data**/dssp	 | | 
@@ -26,10 +37,20 @@
 |--minSubsetID | Sets minimal % sequence identity for sequences to be in a subset | 20 | "min" to collate small <br> CD-Hit clusters
 |--maxSubsetSize | Sets maximal number of sequences in a subset | true | <400AA: --maxSubsetSize 100,<br> >400AA: --maxSubsetSize 50|
 | --useSubsets	| User provides multiple sequence files corresponding to subsets <br> Provide sequences not fitting any subset in a file containing 'orphan' in filename  | false	 | | 
+
+# Structure collection
+
+| Flag | Function | Default	| Recommendation | 
+| ------ | ----------- |--- | ----------- |
 | --retrieve	| Retrieve protein structure models from AFDB  | 	false | 	 | 
 | --model	| Predict protein structure models with ESM Atlas  | 	false | 	 | 
 | --localModel	| Predict protein structure models with local ESMFold for n hours (!GPUs needed)  <br> increase n+1 for every 100 seqs to model  | 	false | 1	 | 
 | --strucQC	| Maximal % of sequences not matched to a 3D structure | 	5	 |  | 
+
+# Alignment and postprocessing
+
+| Flag | Function | Default	| Recommendation | 
+| ------ | ----------- |--- | ----------- |
 | --tcoffeeParams	| Additional parameters for Tcoffee 	 | false | "--help" | 
 | --mafftParams	| Additional parameters for MAFFT 	 | false	 | "--localpair --maxiterate 100" | 
 | --dssp	| Map DSSP code to alignment 	 | false | 	 | 
@@ -38,6 +59,4 @@
 | --tree	| Calculate phylogenetic tree from SIMSA with IQ-TREE2 	 | false	 |  |  
 | --reorder	| Order final MSA by input file order 	| false	 |  | 
 | --convertMSA	| Covert final MSA file from fasta to selected file format	| 	false |  "clustal" | 
-| --magic	| Launch a run with recommended settings for all parameters	 | false	 |  | 
-| --minimagic	| Launch a run with recommended settings for small datasets (<50 sequences)	 | false	 |  | 
-| --localmagic	| Launch a run with recommended settings for local structure prediction	 | false	 |  | 
+
