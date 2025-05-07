@@ -64,6 +64,8 @@ nextflow run simsapiper.nf
 
 **--minimagic** to align small datasets (<50 sequences)
 
+Note that to align less then 10 sequences it is necessary to run this profile, as our preprocessing does not work for such small sequence numbers. 
+
 ```
 nextflow run simsapiper.nf 
     -profile server,withsingularity 
@@ -83,7 +85,8 @@ nextflow run simsapiper.nf
 ```
 
 **--localmagic** to align datasets with predicting 3D structures locally using ESMfold
-This requires a GPU, and most likely an HPC
+
+This requires a GPU, and most likely an HPC. Structures with more then 800 residues require >16GB GPU RAM.
 
 ```
 nextflow run simsapiper.nf 
