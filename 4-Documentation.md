@@ -216,7 +216,7 @@ Common Issues:
 
 <a id="ESMFlocal"></a>
 ### 2.4 Alternative: Model Sequences with ESMFold (--localModel 1)
-Output: data/structures/sequence_id.pdb,  data/structures/sequence_id.pae,  data/structures/esm_fold_statistics.csv
+Output: `data/structures/sequence_id.pdb`,  `data/structures/sequence_id.pae`,  `data/structures/esm_fold_statistics.csv`
 
 Why?
 
