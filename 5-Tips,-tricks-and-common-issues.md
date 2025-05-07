@@ -36,6 +36,8 @@
         ```
         and rerun.
     - Shorten the sequence IDs to <= 30 characters
+    - Assess if you are trying to align <10 sequences. Do not use CD-Hit subsetting in this case, choose **--useSubsets** instead.
+
 - SIMSApiper crashes at T-Coffee stage:
 	- Error contains "sap_pair error" and -model true: possibly ESMFold prediction error
  		- Remove the ESMFold model of protein in error message  from  `data/structures`
