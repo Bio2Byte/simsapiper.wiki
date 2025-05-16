@@ -56,7 +56,7 @@
 | --dssp	| Map DSSP code to alignment 	 | false | 	 | 
 | --squeeze	| Squeeze alignment towards conserved 2nd structure categories | false	 | "H,E" |
 | --squeezePerc	| Set minimal occurence % of anchor element in MSA 	 | 80	 |  |  
-| --tree	| Calculate phylogenetic tree from SIMSA with IQ-TREE2 	 | false	 |  |  
+| --tree	| Calculate phylogenetic tree from SIMSA with IQ-TREE2 <br> Add -B for ultrafast bootstrap | false	 | "-B 10000"  |  
 | --reorder	| Order final MSA by input file order 	| false	 |  | 
 | --convertMSA	| Covert final MSA file from fasta to selected file format	| 	false |  "clustal" | 
 
