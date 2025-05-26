@@ -45,9 +45,11 @@
 			- **--retrieve**  AF model of the protein from AFDB
 			- Generate model with [ColabFold](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/beta/AlphaFold2_advanced.ipynb) and add manually
 		- Remove protein from the data/seqs/*.fasta file to removed from the dataset entirely
-	- Error contains "proba_pair": T-Coffee could not find the structures and uses a sequence based alignemnt method
+	- Error contains "proba_pair": T-Coffee could not find the structures and uses a sequence based alignment method
 		- Use complete path to data/structure directory
-		- Check protein model files 
+		- Check protein model files
+	- Error contains "proba_pair": T-Coffee found identical sequences with the same identifier. Rename or remove those from your dataset. 
+
 
 ### HPC things
 - Install SIMSApiper in a shared location / HPC
