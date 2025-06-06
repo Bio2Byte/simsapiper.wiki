@@ -27,7 +27,7 @@
 | --seqs	| Path to sequence files directory  | **--data**/seqs	 |  | 
 | --seqFormat	| Input sequence format according to biopython [formats](https://biopython.org/wiki/SeqIO) | 	fasta	 |  | 
 | --seqQC	| Ignore sequences with % non-standard amino acids	 | 5	 | | 
-| --seqLen	| Ignore sequences shorter then X characters	 | 50	 | | 
+| --seqLen	| Ignore sequences shorter than X characters	 | 50	 | | 
 | --dropSimilar 	| Collapse sequences with % sequence identity	| false	 | 90 | 
 | --favoriteSeqs | Select sequence labels that need to stay in the alignment | false | "SeqLabel1,SeqLabel2" |
 | --stopHyperconserved 	| Skip input file if it contains only identical sequences	| false	 |  | 
