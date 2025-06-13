@@ -109,7 +109,7 @@ Good to know:
 - Select name for the generated MSA using **--outName**
 
 # 1. Preprocessing
-### 1.1 Convert Sequence Files
+### 1.1 Convert Sequence Files (--seqFormat)
 Output: `results/outFolder/seqs/`
 
 - Parse sequence files using [biopython](https://biopython.org/wiki/SeqIO) to provide sequences in fasta-2-line format 
