@@ -78,7 +78,7 @@ nextflow run simsapiper.nf
     --model
     --strucQC 5
     --dssp
-    --squeeze "H,E"
+    --squeeze
     --squeezePerc 60
     --reorder
     --data $PWD/toy_example/data
@@ -101,7 +101,7 @@ nextflow run simsapiper.nf
     --localModel 1
     --strucQC 5
     --dssp
-    --squeeze "H,E"
+    --squeeze
     --squeezePerc 80
     --reorder
     --data $PWD/toy_example/data
