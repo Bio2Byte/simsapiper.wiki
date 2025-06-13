@@ -54,7 +54,7 @@
 | --tcoffeeParams	| Additional parameters for Tcoffee 	 | false | "--help" | 
 | --mafftParams	| Additional parameters for MAFFT 	 | false	 | "--localpair --maxiterate 100" | 
 | --dssp	| Map DSSP code to alignment 	 | false | 	 | 
-| --squeeze	| Squeeze alignment towards conserved 2nd structure categories | false	 | "H,E" |
+| --squeeze	| Squeeze alignment towards conserved 2nd structure categories | false	 | 	 |
 | --squeezePerc	| Set minimal occurence % of anchor element in MSA 	 | 80	 |  |  
 | --tree	| Calculate phylogenetic tree from SIMSA with IQ-TREE2 <br> Add -B for ultrafast bootstrap or any other parameters | false	 | "-B 10000"  |  
 | --reorder	| Order final MSA by input file order 	| false	 |  | 
