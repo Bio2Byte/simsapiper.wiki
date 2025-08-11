@@ -6,7 +6,7 @@
 | -profile server	| Linux server execution	 |  |  | 	
 | -profile hpc	| HPC execution using SLURM		 |  |  | 
 | -profile withdocker	| Dependencies via docker container		 |  |  | 
-| -profile withsingularity	| Dependencies via apptainer images		 |  |  |  | 
+| -profile withapptainer 	| Dependencies via apptainer images		 |  |  |  | 
 | -profile withconda	| Dependencies via conda (except T-Coffee)	 |  |  | 	
 | --condaEnvPath	| Full path to conda environment  (if –profile withconda) |   false | create  with .yml file for <br>ARM-Apple (-profile standard)/<br> Linux (-profile server) automatically |  
 | --apptainerPath	| Full path to apptainer/singularity cache directory 	 | "$(pwd)"	 |    | 
